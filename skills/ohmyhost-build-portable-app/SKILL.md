@@ -102,30 +102,27 @@ For an app already using Next.js or when the customer chooses it, App Router and
 
 Keep Next.js App Router handlers on their default Node.js runtime by omitting route-level `export const runtime = 'edge'`, even when `ohmyhost.yaml` selects `runtime.mode: edge`.
 
-For developers running the app locally outside this chat (`pnpm dev`, Vitest, Node scripts), `@amerged/ohmyhost-runtime` exports `resolveOhMyHostEnv(workerEnv?)`: in Cloudflare Workers it returns `workerEnv` unchanged, and locally it resolves hosted Dev (or Prod) database, storage, mail, AI (default jurisdiction `any`, respecting active `eu` locks), browser PDF, container jobs and Native Auth bindings through the Control API Cloud Runtime Bridge using an Owner `OHMYHOST_API_TOKEN` + `OHMYHOST_PROJECT_ID` in `.env.local`. Local CLI parity commands `ohmyhost dev --edge`, `ohmyhost dev cron trigger` and `ohmyhost dev webhook replay` require a local shell and are not run from this remote connector.
+For developers running the app locally outside this chat (`pnpm dev`, Vitest, Node scripts), `@ohmyhost/customer-runtime` (npm alias for `@amerged/ohmyhost-runtime`) exports `resolveOhMyHostEnv(workerEnv?)`: in Cloudflare Workers it returns `workerEnv` unchanged, and locally it resolves hosted Dev (or Prod) database, storage, mail, AI (default jurisdiction `any`, respecting active `eu` locks), browser PDF, container jobs and Native Auth bindings through the Cloud Runtime Bridge using an Owner `OHMYHOST_API_TOKEN` + `OHMYHOST_PROJECT_ID` in `.env.local` (see <https://docs.ohmyho.st/local-development>). Local CLI parity commands (`ohmyhost dev --edge`, `ohmyhost dev cron trigger`, `ohmyhost dev webhook replay`) require a local shell and are not run from this remote connector.
 
-In a Next.js server handler, type the bindings that the app declares in `ohmyhost.yaml`. For an app using PostgreSQL and Omh Native Auth:
+In a Next.js server handler, resolve bindings with `resolveOhMyHostEnv` so the exact same code runs both in Cloudflare Workers and local `next dev`. For an app using PostgreSQL and Omh Native Auth:
 
 ```ts
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import {
-  createPrivateDatabaseClient,
-  type CustomerDatabaseBinding,
-} from "@ohmyhost/customer-runtime/database";
-import {
-  createNativeAuthServer,
-  type NativeAuthBinding,
-} from "@ohmyhost/customer-runtime/auth-server";
+import { resolveOhMyHostEnv } from "@ohmyhost/customer-runtime";
+import { createPrivateDatabaseClient } from "@ohmyhost/customer-runtime/database";
+import { createNativeAuthServer } from "@ohmyhost/customer-runtime/auth-server";
 
 export async function formServices() {
-  const { env } = await getCloudflareContext({ async: true });
-  const bindings = env as unknown as {
-    OHMYHOST_DATABASE: CustomerDatabaseBinding;
-    OHMYHOST_AUTH: NativeAuthBinding;
-  };
+  let workerEnv: Record<string, unknown> | undefined;
+  try {
+    workerEnv = (await getCloudflareContext({ async: true })).env as Record<string, unknown>;
+  } catch {
+    workerEnv = undefined;
+  }
+  const env = await resolveOhMyHostEnv(workerEnv);
   return {
-    db: createPrivateDatabaseClient(bindings.OHMYHOST_DATABASE),
-    auth: createNativeAuthServer(bindings.OHMYHOST_AUTH),
+    db: createPrivateDatabaseClient(env.OHMYHOST_DATABASE),
+    auth: createNativeAuthServer(env.OHMYHOST_AUTH),
   };
 }
 ```
@@ -138,4 +135,4 @@ For a hosted check, a guest opens the sign-in screen, a verified customer create
 
 For Live Preview, save a visible edit and observe the same open tab and URL. For scheduled work, check the actual UTC invocation and its persisted effect.
 
-Skill release 0.1.87. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
+Skill release 0.1.88. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
