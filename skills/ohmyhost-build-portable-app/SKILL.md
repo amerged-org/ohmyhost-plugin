@@ -21,7 +21,7 @@ Use the declared remote MCP tools for the user-selected project. Verify identity
 
 Keep the existing framework, application root, region, sign-in and data choices.
 For a new chat-built app, use the [Vite template and API companion](references/chat-stack.md),
-including for data or sign-in. For a lightweight HTTP handler or schedule, use `runtime.mode: functions` and `src/ohmyhost/worker.ts`. Export `fetch` and, for a cron, `scheduled` on the same default object. For finite file-processing or CLI-toolchain work that needs project-owned Linux packages (such as PDF/image conversion), use separately published [container jobs](references/container-jobs.md) through the `container_job_*` tools and the private `https://jobs.ohmyho.st` app gateway.
+including for data or sign-in. Astro (`@astrojs/cloudflare`, static or SSR) is also supported with `package.json` `scripts.build: "astro build"`. For a lightweight HTTP handler or schedule, use `runtime.mode: functions` and `src/ohmyhost/worker.ts`. Export `fetch` and, for a cron, `scheduled` on the same default object. For PDF rendering or HTML screenshots, declare `browser.enabled: true` and follow [Browser PDF](references/browser-pdf.md). For finite file-processing or CLI-toolchain work that needs project-owned Linux packages (such as PDF/image conversion), use separately published [container jobs](references/container-jobs.md) through the `container_job_*` tools and the private `https://jobs.ohmyho.st` app gateway.
 
 For a data app with saved migrations, use the [database setup workflow](../ohmyhost-deploy/references/database-setup.md)
 to get the customer's environment choice before applying them.
@@ -38,7 +38,7 @@ Managed processing permits at most 8 MiB and 2,000 files per complete tree, 2 Mi
 
 A revision conflict requires reading the current commit, reviewing the difference and reconciling the user's change before a new request. Do not attach a newer head to stale contents or force-overwrite another chat's work. Poll the accepted `operation_get`; then reread `source_get` for its persisted commit. An accepted write or sealed candidate is not proof that the branch contains the version.
 
-For required application secrets, call `secret_input_request` once for the exact project and environment. Use `names` to group up to ten distinct names or `name` for one. Give the private form link only to the person entering the values. After a valid Save, check `connection_status`: report saved, failed and unconfirmed names separately. Request a new link for failed names and verify unconfirmed writes before retrying. For a single-name request, verify metadata with `secrets_list` before saying it was saved. Keep values out of the conversation and tool arguments.
+For required application secrets, call `secret_input_request` once for the exact project and environment. Use `names` to group up to ten distinct names or `name` for one. Give the private form link only to the person entering the values. After a valid Save, copy the exact `request_id` returned by `secret_input_request` into `connection_status`. Report saved, failed and unconfirmed names separately. Request a new link for failed names and verify unconfirmed writes before retrying. For a single-name request, verify metadata with `secrets_list` before saying it was saved. Keep values out of the conversation and tool arguments.
 
 After a successful save, follow **Show the app to the user** in the bundled deploy Skill for the exact saved version. Fix reported source errors with another guarded managed commit and check its live preview. The hosting service runs builds and application code in its own infrastructure. The plugin uses remote MCP for preview and deployment, and the user checks the app in their browser.
 
@@ -127,6 +127,8 @@ export async function formServices() {
 }
 ```
 
+Every database call is a network round trip of tens of milliseconds, while a simple statement takes about one. Load a view with one statement (joins or `json_agg`), do not load the same data twice in one request, and do not start a plain read with `WITH`. Independent reads run in parallel with `Promise.all` over `db.query()`: where the platform enables its HTTP path, plain statements that would wait for a connection take it, and otherwise they wait for one; `db.transaction([...])` still runs its statements one after another and is for statements that must commit together.
+
 An app with its own sign-in can use just the database binding and its chosen auth configuration. Check required JSON fields or database values with `typeof value === "string"` before passing them to a string parameter.
 
 For Omh Native Auth, check project rollout, Paid coverage, sender and authorized origin. Use `createNativeAuthBrowser()` for browser signup, verification, sign-in and sign-out. On the server, `await auth.requireUser(request)` returns the verified user’s `id` and `email`. Use the ID for ownership and the app’s role lookup. Show the returned email if the interface identifies the signed-in account. `getSession(request)` returns a session or `null`; handle service errors separately. [Application authentication](https://docs.ohmyho.st/application-auth)
@@ -135,4 +137,4 @@ For a hosted check, a guest opens the sign-in screen, a verified customer create
 
 For Live Preview, save a visible edit and observe the same open tab and URL. For scheduled work, check the actual UTC invocation and its persisted effect.
 
-Skill release 0.1.93. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
+Skill release 0.1.94. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
