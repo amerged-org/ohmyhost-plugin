@@ -17,7 +17,7 @@ For an existing app, use `project_list`, `project_get` and `source_get` with `in
 
 Current workspace membership, role and any explicit token restrictions determine which projects and actions are available. A role or resource denial needs appropriate current access; do not switch accounts or create a replacement project to bypass it. Existing authenticated connections keep their OAuth identity. If old tools or instructions are cached, refresh the client catalog or start a fresh chat; this does not require reconnecting OAuth.
 
-Use `api_reference` and [the feature index](references/features.md) to look up a capability when available. Use its named MCP tool only if the current host offers it, and report unavailable operations plainly. For customer bug reports or feature requests, submit a redacted report with `feedback_submit` and read replies later with `feedback_status` by receipt ID.
+Use `api_reference` and [the feature index](references/features.md) to look up a capability when available. Use its named MCP tool only if the current host offers it, and report unavailable operations plainly. For customer bug reports or feature requests, submit a redacted report with `feedback_submit` and read replies later with `feedback_status` by receipt ID. On supporting Claude hosts, mapped remote tools also render interactive Zero-Network-CSP MCP App views (`ui://ohmyho.st/*.html`, `text/html;profile=mcp-app`) alongside full JSON text output while keeping plaintext secrets in protected portal forms.
 
 For workspace cost questions, verify the workspace and read `organization_usage_get`, `organization_credits_get` and `organization_account_get` when available. Report the usage period, remaining balance and effective plan. These reads do not start a purchase or alter account settings.
 
@@ -38,4 +38,4 @@ For a requested AI application feature, continue with the bundled [build workflo
 
 When the owner requests credentials for a Make standard app, use the connected workspace grant and the verified Make organization, team and concrete module IDs or published Endpoint names with `integration_credential_request_create`, if that named tool is available in this host. Share its private Make authorization link with the requesting owner. Check `integration_credential_request_status` with the returned request ID and discover the resulting connection before importing it. Retry identical selections with the original idempotency key. Disconnecting an existing grant requires the owner’s explicit authorization.
 
-Skill release 0.1.94. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
+Skill release 0.1.95. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.

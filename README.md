@@ -32,6 +32,8 @@ When a requested application feature uses AI, its prompts, input files and gener
 
 Application secrets use protected portal input. One form can group up to ten named secrets for one project and environment. The person enters the values in the form and the chat receives the link and name-only outcomes. Keep private setup and preview links out of application source and shared notes. The workflows send data needed for the selected project action.
 
+On supporting Claude hosts, the declared remote MCP server (`https://app.ohmyho.st/mcp`) also exposes seven shared interactive MCP App views (`ui://ohmyho.st/*.html`, `text/html;profile=mcp-app`) under a Zero-Network Content Security Policy (`connectDomains: []`, `resourceDomains: []`) alongside unchanged JSON text responses. These views execute no local code, load no third-party network scripts or assets, and exclude plaintext secrets, database credentials, webhook signing secrets and billing or download links.
+
 Database administration/export, Supabase migration, custom-domain/mail administration, usage/budget changes, payments, subscriptions and auto-recharge are outside this plugin's scope. The wider ohmyho.st CLI and independently installed tools can have other capabilities; this plugin does not disable them and does not use them. When such a prerequisite is needed, the user completes it manually in their signed-in workspace or a separately chosen environment.
 
 ## Documentation and support
