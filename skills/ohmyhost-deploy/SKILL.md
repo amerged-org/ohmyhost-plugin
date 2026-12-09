@@ -11,6 +11,8 @@ Anyone can read the [ohmyho.st platform source](https://github.com/amerged-org/o
 
 Use only the declared remote MCP connection and bundled access workflow. Read `project_get`, `project_context_get`, `project_status` and `source_get` with `include_binding: true`. Preserve the verified account, organization, project, source binding and generation. The product name or chat platform does not select a different source.
 
+Confirm the signed-in account, workspace, selected project, exact files or commit, and target environment with the user before uploading files, creating a project, switching sources, opening or rotating a live preview, applying database changes, deploying, promoting, rolling back, or deleting a project. Never publish, deploy, or delete a project until the user explicitly asks and confirms that target.
+
 ## Choose or continue the source
 
 For an existing managed source, read and edit its hosted files using the bundled build Skill. For an existing GitHub source, deploy the concrete pushed commit the user selected. This remote plugin cannot inspect a local checkout, create a GitHub repository, edit GitHub files, commit or push to GitHub. If new GitHub source work is needed, explain that concrete limitation and ask the user to prepare it in their chosen GitHub environment; do not call unrelated GitHub tools from this plugin.
@@ -60,4 +62,4 @@ The service continues checking a sealed source candidate. Follow its original op
 
 For a requested project deletion, call `delete_plan` for the selected project. Read its effects and explain what the deletion will remove. The plan returns a `resource_etag` and a `confirmation_token` valid for ten minutes. `delete_execute` takes the selected `project_id`, `if_match` set to the returned `resource_etag`, the `confirmation_token` and a retained `idempotency_key`. Follow the returned `operation_get` through completion. Deletion removes deployments, databases, files, schedules, stored SQL exports and the domain, mail and DNS records ohmyho.st created. If database records or files need to be retained, direct the user to export or download them before deleting. If the operation fails, follow its suggested action and plan again once no other project operation is running.
 
-Skill release 0.1.104. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
+Skill release 0.1.105. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
