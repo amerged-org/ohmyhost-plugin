@@ -1,6 +1,9 @@
 ---
 name: ohmyhost-build-portable-app
 description: Prepare or change a supported web app through ohmyho.st's managed source tools, keeping the existing framework, runtime configuration and locked dependencies. Add server-side AI chat, images, speech, classifiers or OCR through the injected gateway when requested. Build verification runs in the declared hosting service; this plugin runs no local tools or scripts.
+metadata:
+  author: amerged
+  version: "0.1.108"
 ---
 
 # Build the app through managed source
@@ -13,7 +16,7 @@ Anyone can read the [ohmyho.st platform source](https://github.com/amerged-org/o
 
 ## Hard runtime budgets & pre-save checklist
 
-- **Worker request budget**: 50 ms CPU and 10 subrequests per request; 120 s wall clock for scheduled runs; no headless browser or heavy native binary inside the request Worker (use [container jobs](references/container-jobs.md) for project-owned binaries).
+- **Worker request budget**: 50 ms CPU and 10 subrequests per HTTP request (Free and Paid) and Free cron; Paid scheduled cron runs (`functions.crons` with available credit) get 30,000 ms CPU and 1,000 subrequests within the 120 s wall-clock deadline; no headless browser or heavy native binary inside the request Worker (use [Browser PDF](references/browser-pdf.md) or [container jobs](references/container-jobs.md)).
 - **Next.js bundle budget**: at most 25 MiB per Worker module, 10 MiB gzipped Worker bundle, and 64 MiB source map (prefer plain Route Handlers over many duplicated Server Actions, and keep large client/chart/PDF libraries lean).
 - **Pre-save checklist**: keep `database.migrations` in `ohmyhost.yaml` when the app uses PostgreSQL; keep `@ohmyhost/customer-runtime` in `package.json`; keep every server/Worker source module at or under 1 MiB (`runtime_source_file_too_large`; split large embedded data or serve static assets from `public/` or private storage); name every migration `YYYYMMDDHHMMSS_name.sql` (never `0001_...`); never run pure-JS `scrypt` or `bcrypt` password hashing inside the Worker (use Native Auth or the platform password-hashing binding). Same-origin and `blob:` audio/video (`media-src 'self' blob:`) work by default across all runtimes.
 
@@ -82,7 +85,7 @@ Every POST needs one nonempty `model` id. JSON bodies are at most 16 MiB; multip
 
 A server-side `/realtime?model=<id>` WebSocket route is implemented with one model query parameter, a five-minute session limit and one minute of idle time. Hosted Development and Production both completed a voice session. Verify the voice flow in this app before reporting success. A browser WebSocket cannot supply its upstream Bearer header; never expose the injected key to work around that restriction or claim a live voice flow works without verification.
 
-The active environment revision decides AI access and jurisdiction. Promoting or rolling back to source without `ai` stops calls; Dev secrets are not copied into Prod. Calls count toward the project Stop budget. Actual cost recorded by orq takes priority, including zero and amounts below USD 0.01. From release 0.1.48, only answered `/chat/completions` and `/responses` calls without usable cost after bounded lookup, or without a usable trace id, use a USD 0.01 cost fallback. The unchanged `ai.cost` rate-card factor 1.390895 applies to the selected cost. This is not a minimum; operator records tag assumed cost with `fallback_nano_usd`, with no generation retry or automatic later correction. Other unmeasured routes, including images, audio, classifiers, OCR and realtime, still settle at zero, absorbed by the platform. Do not invent another minimum, character or duration charge, promise free generations, set prices or start payments from this plugin. A workspace can hold at most eight unresolved AI calls; the ninth answers `429 ai_rate_limited` with `Retry-After: 5`.
+The active environment revision decides AI access and jurisdiction. Promoting or rolling back to source without `ai` stops calls; Dev secrets are not copied into Prod. Calls count toward the project Stop budget using the active published rate card (`https://ohmyho.st/pricing`). Actual cost recorded by orq takes priority, including zero and amounts below USD 0.01. From release 0.1.48, only answered `/chat/completions` and `/responses` calls without usable cost after bounded lookup, or without a usable trace id, use a USD 0.01 cost fallback before applying the published AI cost multiplier (`https://ohmyho.st/pricing`). Other unmeasured routes, including images, audio, classifiers, OCR and realtime, still settle at zero, absorbed by the platform. Do not invent another minimum, character or duration charge, promise free generations, set prices or start payments from this plugin. A workspace can hold at most eight unresolved AI calls (and 600 requests/min per project); the ninth answers `429 ai_rate_limited` with `Retry-After: 5`.
 
 Handle the gateway's `{error:{message,type,code}}` response in the application: `paid_plan_required` and `insufficient_organization_credits` are 402, `model_outside_jurisdiction` is 403, `model_not_found` is 404, `project_budget_exceeded` and `ai_rate_limited` are 429, and `ai_unavailable` is 503. Invalid requests retain their actual rejection status. Keep private upstream diagnostics out of the browser. Funding, budget changes or provider prerequisites are completed by the user in their signed-in workspace or separately chosen environment, outside this plugin's scope.
 
@@ -102,7 +105,7 @@ For an app already using Next.js or when the customer chooses it, App Router and
 
 Keep Next.js App Router handlers on their default Node.js runtime by omitting route-level `export const runtime = 'edge'`, even when `ohmyhost.yaml` selects `runtime.mode: edge`.
 
-For developers running the app locally outside this chat (`pnpm dev`, Vitest, Node scripts), `@ohmyhost/customer-runtime` (npm alias for `@amerged/ohmyhost-runtime`) exports `resolveOhMyHostEnv(workerEnv?)`: in Cloudflare Workers it returns `workerEnv` unchanged, and locally it resolves hosted Dev (or Prod) database, storage, mail, AI (default jurisdiction `any`, respecting active `eu` locks), browser PDF, container jobs and Native Auth bindings through the Cloud Runtime Bridge using an Owner `OHMYHOST_API_TOKEN` + `OHMYHOST_PROJECT_ID` in `.env.local` (see <https://docs.ohmyho.st/local-development>). Local CLI parity commands (`ohmyhost dev --edge`, `ohmyhost dev cron trigger`, `ohmyhost dev webhook replay`) require a local shell and are not run from this remote connector.
+For developers running the app locally outside this chat (`pnpm dev`, Vitest, Node scripts), `@ohmyhost/customer-runtime` (npm alias for `@amerged/ohmyhost-runtime`) exports `resolveOhMyHostEnv(workerEnv?)`: in Cloudflare Workers it returns `workerEnv` unchanged, and locally it resolves hosted Dev (or Prod) database (including `hashPassword`/`verifyPassword`), storage, mail, AI (defaulting to the project's region/lock, or fail-safe `eu`), browser PDF, container jobs (via scoped capability tokens) and Native Auth bindings through the Cloud Runtime Bridge using an Owner `OHMYHOST_API_TOKEN` + `OHMYHOST_PROJECT_ID` in `.env.local` (see <https://docs.ohmyho.st/local-development>). Local CLI parity commands (`ohmyhost dev --edge`, `ohmyhost dev cron trigger`, `ohmyhost dev webhook replay`) require a local shell and are not run from this remote connector.
 
 In a Next.js server handler, resolve bindings with `resolveOhMyHostEnv` so the exact same code runs both in Cloudflare Workers and local `next dev`. For an app using PostgreSQL and Omh Native Auth:
 
@@ -137,4 +140,4 @@ For a hosted check, a guest opens the sign-in screen, a verified customer create
 
 For Live Preview, save a visible edit and observe the same open tab and URL. For scheduled work, check the actual UTC invocation and its persisted effect.
 
-Skill release 0.1.106. Compare it with the version at <https://ohmyho.st/client-release.json>. If your copy is older, refresh the installed Skill or plugin before following its instructions.
+Skill release 0.1.108. Compare with MCP serverInfo.version or <https://ohmyho.st/client-release.json>; if older, tell the customer this Skill is outdated, prefer live MCP `skill://ohmyhost/ohmyhost-build-portable-app/SKILL.md`, and refresh the connected plugin.
