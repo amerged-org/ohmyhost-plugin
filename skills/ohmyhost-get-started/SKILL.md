@@ -1,6 +1,6 @@
 ---
 name: ohmyhost-get-started
-description: Connect Claude to ohmyho.st through managed OAuth, verify the intended workspace, and open a first preview or continue a saved app through the remote tools.
+description: Connect Claude to the hosting workspace through managed OAuth, verify the intended workspace, and open a first preview or continue a saved app through the remote tools.
 metadata:
   author: amerged
   version: "0.1.108"
@@ -10,7 +10,7 @@ metadata:
 
 Use the [customer voice](references/customer-voice.md) in replies.
 
-Use the declared ohmyho.st connection. Claude handles OAuth. Keep all authentication in the sign-in flow and all project operations on the hosting service. Never ask for secrets in chat or inspect the user's device.
+Use only the declared hosting connection. Claude handles OAuth. Keep all authentication in the sign-in flow and all project operations on the hosting service. Never ask for secrets in chat or inspect the user's device.
 
 ## Guest preview
 
@@ -20,7 +20,7 @@ Give the user the exact `preview_url` and private `claim_url` returned by the se
 
 ## Signed-in projects
 
-Once signed in, call `identity_get`, verify the intended account, and preserve the selected workspace. If the user has no workspace, ohmyho.st creates **My workspace** right after their first verified sign-in. If no workspace is returned, use `workspace_setup` and give the user its actual private portal link. The user signs in there as the same account as the connection. Read identity again after setup. A completed browser page is not proof of the final account or access.
+Once signed in, call `identity_get`, verify the intended account, and preserve the selected workspace. If the user has no workspace, the service creates **My workspace** right after their first verified sign-in. If no workspace is returned, use `workspace_setup` and give the user its actual private portal link. The user signs in there as the same account as the connection. Read identity again after setup. A completed browser page is not proof of the final account or access.
 
 For an existing app, use `project_list`, `project_get` and `source_get` with `include_binding: true` to identify and reuse the selected project and its saved source. A GitHub binding remains GitHub; a managed binding remains managed. An unrelated Review/demo account is not a substitute for the user's selected workspace. If the account or workspace mismatches, stop the access-link loop and explain the concrete mismatch before requesting more access. Never create a replacement project just because this connection cannot see the old one.
 
