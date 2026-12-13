@@ -15,20 +15,11 @@ project, they can connect a prepared repository. For a new app without a
 framework preference, use the managed Vite starter.
 
 Use the [source pointers](source-pointers.md) for framework and application contracts.
-When adding the Vite companion, keep the managed starter's runtime dependency in
-`package.json`:
-
-```json
-"@ohmyhost/customer-runtime": "npm:@amerged/ohmyhost-runtime@0.1.82"
-```
-
-Keep the template's pinned pnpm version and its saved `pnpm-lock.yaml`. To add
-packages in chat, put them in `package.json` and keep the saved lockfile. If the
-frozen install reports a stale pnpm lockfile, preview and build can resolve the
-added packages while preserving existing pins. The update runs on the server;
-the saved lockfile stays unchanged. If it fails, use existing dependencies or
-ask the project maintainer for a matching lockfile. Upgrades, removals and
-other package managers need a matching lockfile and manifest from the maintainer.
+Keep the managed starter's runtime dependency and locked versions. Prefer
+existing dependencies. For supported additions, the hosted build can resolve new
+dependencies while preserving the original pins. Verify the resulting preview.
+If the build needs a different dependency graph, ask the maintainer for a
+matching manifest and lockfile before proceeding.
 
 Save the real app and [open its private preview](../../ohmyhost-deploy/references/preview.md)
 before deploying.
@@ -42,9 +33,7 @@ the app assigns the tenant role. For app-owned auth, use its owner-authorized
 bootstrap or a signed-in administrator with permission for that tenant. Verify
 the delivered link, its single use, subsequent sign-in and any required MFA.
 
-The starter pins customer runtime 0.1.82. For managed mail and storage on that
-version, set the client's `fetch` and storage's `capabilityFetch` callbacks to
-`(request) => fetch(request, { redirect: "manual" })`. An app built and
-redeployed with runtime 0.1.85 receives this mode on SDK-created requests by
-default. For an application-issued signed download,
-use the returned URL and required headers with the same redirect mode.
+On customer runtime 0.1.82, managed mail and storage requests must handle
+redirects manually. Runtime 0.1.85 provides this behavior for SDK requests by
+default. Keep the same redirect policy for signed file access and use only
+the returned address and required headers.

@@ -1,6 +1,6 @@
 # Browser PDF
 
-Declare `browser.enabled: true` in `ohmyhost.yaml` for an edge or functions application. The platform injects `OHMYHOST_BROWSER_BASE_URL` and an environment-specific `OHMYHOST_BROWSER_KEY`. Call from authorized server code with global `fetch`; never expose the key to a browser or place the service in `runtime.egress.allow`. Both logical customer Dev and Prod use the managed service.
+For an edge or functions app, enable managed browser rendering in the selected project. The hosting service supplies the address and key to the deployed server. Keep that key private. The managed service needs no additional egress permission.
 
 Each render requires active Paid coverage, sufficient credits and room under the project Stop budget. Use the [workspace checks](../../ohmyhost-get-started/SKILL.md) before promising availability.
 

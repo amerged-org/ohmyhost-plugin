@@ -7,8 +7,8 @@ up the database before saving source, applying migrations, changing data or depl
 The same setup choice applies when an authorized write or table creation is blocked.
 
 Read the environments with `project_status` and the data mode with `project_get`.
-Use the exact saved commit with the database enabled in `ohmyhost.yaml` and its
-migration files. When the preview
+Use the exact saved commit with the database enabled in the project manifest
+and its migration files. When the preview
 reports `data.state: needs_database` or `migrations_pending`, use `data.options`
 to explain where the saved files can go. A Free workspace or a project without
 Dev can apply them to Prod only. Name Prod and ask whether to apply there. With

@@ -12,7 +12,6 @@
   "license": "Apache-2.0",
   "keywords": ["hosting", "web-apps", "claude", "app-builder", "launch"],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "icon": "./assets/icon.png",
   "documentationUrl": "https://docs.ohmyho.st/",
   "supportUrl": "https://docs.ohmyho.st/support",

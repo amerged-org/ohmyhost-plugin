@@ -65,10 +65,10 @@ Generated from the canonical feature registry for Claude remote plugins. Read th
 | Feature                                               | Remote MCP tools                                                  | Skill                                                                                                           |
 | ----------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | **Project container jobs (EU)**                       | `container_job_version_publish`, `container_job_version_get` (+6) | [ohmyhost-build-portable-app/container-jobs.md](../../ohmyhost-build-portable-app/references/container-jobs.md) |
-| **Managed AI gateway (OpenAI-compatible & realtime)** | `ohmyhost.yaml` / runtime bindings                                | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
-| **Managed R2 object storage gateway**                 | `ohmyhost.yaml` / runtime bindings                                | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
-| **Managed Browser PDF rendering**                     | `ohmyhost.yaml` / runtime bindings                                | [ohmyhost-build-portable-app/browser-pdf.md](../../ohmyhost-build-portable-app/references/browser-pdf.md)       |
-| **Scheduled Worker crons**                            | `ohmyhost.yaml` / runtime bindings                                | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
+| **Managed AI gateway (OpenAI-compatible & realtime)** | Hosted runtime bindings                                           | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
+| **Managed R2 object storage gateway**                 | Hosted runtime bindings                                           | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
+| **Managed Browser PDF rendering**                     | Hosted runtime bindings                                           | [ohmyhost-build-portable-app/browser-pdf.md](../../ohmyhost-build-portable-app/references/browser-pdf.md)       |
+| **Scheduled Worker crons**                            | Hosted runtime bindings                                           | [ohmyhost-deploy](../../ohmyhost-deploy/SKILL.md)                                                               |
 
 ## Billing & usage
 
@@ -78,7 +78,7 @@ Generated from the canonical feature registry for Claude remote plugins. Read th
 
 ## Developer & agent surfaces
 
-| Feature                                     | Remote MCP tools        | Skill                               |
-| ------------------------------------------- | ----------------------- | ----------------------------------- |
-| **Master Tool Contract API reference tool** | `api_reference`         | [ohmyhost-get-started](../SKILL.md) |
-| **Interactive MCP App views (SEP-1865)**    | `ui://ohmyho.st/*.html` | [ohmyhost-get-started](../SKILL.md) |
+| Feature                                     | Remote MCP tools                                                                                    | Skill                               |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Master Tool Contract API reference tool** | `api_reference`                                                                                     | [ohmyhost-get-started](../SKILL.md) |
+| **Interactive MCP App views (SEP-1865)**    | interactive MCP App views (`app-card`, `my-apps`, `publish-status`, `data-table`, `action-handoff`) | [ohmyhost-get-started](../SKILL.md) |
