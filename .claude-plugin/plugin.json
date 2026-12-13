@@ -13,7 +13,7 @@
   "keywords": ["hosting", "web-apps", "claude", "app-builder", "launch"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://docs.ohmyho.st/",
   "supportUrl": "https://docs.ohmyho.st/support",
   "privacyPolicyUrl": "https://ohmyho.st/privacy",

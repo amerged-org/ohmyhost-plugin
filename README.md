@@ -4,7 +4,7 @@ Build websites, forms, client portals and web apps by describing what you need i
 
 ohmyho.st provides hosting and managed PostgreSQL for applications that need a database. Paid workspaces can also add server-side AI chat, images, speech, classifiers and OCR through the hosted gateway, choosing from orq.ai models and an explicit jurisdiction. Create a landing page, collect form submissions or build a customer portal, then return to the same chat to make changes.
 
-![ohmyho.st logo](./.claude-plugin/icon.png)
+![ohmyho.st logo](./assets/icon.png)
 
 ## Connect and start
 
