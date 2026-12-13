@@ -9,10 +9,10 @@ plain TypeScript Worker with `runtime.mode: functions`. Export `fetch` from
 `src/ohmyhost/worker.ts` and put `scheduled` on the same default export for a cron.
 Keep the starter's manifest and lockfile and enable only the capabilities in use.
 
-For Next.js App Router, use a local checkout or GitHub repository with its matching
-lockfile, or save the exact [pinned example bytes](stack-contracts.md#form-and-admin-apps)
-where the host can write them. The server has no managed Next.js starter. Use the
-Vite starter in chats that cannot save the example lockfile.
+For Next.js App Router, use an existing project with its matching lockfile.
+There is no managed Next.js starter. If the customer needs a new Next.js
+project, they can connect a prepared repository. For a new app without a
+framework preference, use the managed Vite starter.
 
 Use the [source pointers](source-pointers.md) for framework and application contracts.
 When adding the Vite companion, keep the managed starter's runtime dependency in
@@ -27,9 +27,8 @@ packages in chat, put them in `package.json` and keep the saved lockfile. If the
 frozen install reports a stale pnpm lockfile, preview and build can resolve the
 added packages while preserving existing pins. The update runs on the server;
 the saved lockfile stays unchanged. If it fails, use existing dependencies or
-prepare a matching lockfile in a checkout. For upgrades, removals and other
-package managers, use a checkout with the pinned manager and save the matching
-lockfile with the manifest.
+ask the project maintainer for a matching lockfile. Upgrades, removals and
+other package managers need a matching lockfile and manifest from the maintainer.
 
 Save the real app and [open its private preview](../../ohmyhost-deploy/references/preview.md)
 before deploying.

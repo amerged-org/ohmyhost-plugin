@@ -2,25 +2,9 @@
 
 Declare `browser.enabled: true` in `ohmyhost.yaml` for an edge or functions application. The platform injects `OHMYHOST_BROWSER_BASE_URL` and an environment-specific `OHMYHOST_BROWSER_KEY`. Call from authorized server code with global `fetch`; never expose the key to a browser or place the service in `runtime.egress.allow`. Both logical customer Dev and Prod use the managed service.
 
-Each render requires active Paid coverage, sufficient available credits and room under any project Stop budget. Check the customer's existing coverage and budget with the [usage and budgets Skill](../../ohmyhost-usage-and-budgets/SKILL.md) before promising that rendering is available.
+Each render requires active Paid coverage, sufficient credits and room under the project Stop budget. Use the [workspace checks](../../ohmyhost-get-started/SKILL.md) before promising availability.
 
-```ts
-const response = await fetch(`${env.OHMYHOST_BROWSER_BASE_URL}/pdf`, {
-  method: "POST",
-  headers: {
-    authorization: `Bearer ${env.OHMYHOST_BROWSER_KEY}`,
-    "content-type": "application/json",
-  },
-  body: JSON.stringify({ html }),
-});
-if (!response.ok) {
-  // Return an application error; never log document content or the gateway key.
-  throw new Error("PDF rendering failed");
-}
-return new Response(await response.arrayBuffer(), {
-  headers: { "content-type": "application/pdf", "cache-control": "no-store" },
-});
-```
+In the hosted application's authenticated server route, send a JSON POST with the `html` field to the managed browser service's `/pdf` path. Use the injected browser key as a bearer credential only for that service. Check the response status before returning PDF bytes with `Content-Type: application/pdf` and `Cache-Control: no-store`. Keep document content and credentials out of errors and logs.
 
 Use HTML with inline CSS and embedded data images/fonts. CSS `@page` sizing takes priority when specified. Resource-hint and nested browsing-context tags (`link`, `base`, `iframe`, `frame`, `object`, `embed`, `portal`, `fencedframe`) are refused before rendering; this conservative v1 filter can also match literal tag examples in comments. Ordinary text and anchor links remain accepted. Scripts and external browser resource requests are disabled. Limits are 1 MiB HTML, 10 MiB PDF, 50 pages and a 30-second end-to-end request deadline. Excess pages are refused rather than truncated. Handle input/limit failures, unavailable service, rate limits and credit/budget refusals explicitly. The platform does not retain or log HTML/PDF.
 

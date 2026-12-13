@@ -4,7 +4,7 @@ Build websites, forms, client portals and web apps by describing what you need i
 
 ohmyho.st provides hosting and managed PostgreSQL for applications that need a database. Paid workspaces can also add server-side AI chat, images, speech, classifiers and OCR through the hosted gateway, choosing from orq.ai models and an explicit jurisdiction. Create a landing page, collect form submissions or build a customer portal, then return to the same chat to make changes.
 
-![ohmyho.st logo](./assets/icon.png)
+![ohmyho.st logo](./.claude-plugin/icon.png)
 
 ## Connect and start
 
@@ -39,8 +39,3 @@ Database administration/export, Supabase migration, custom-domain/mail administr
 ## Documentation and support
 
 Read the [documentation](https://docs.ohmyho.st/), [support guide](https://docs.ohmyho.st/support), [privacy policy](https://ohmyho.st/privacy), and [terms](https://ohmyho.st/terms). Contact ohmyho.st through [the contact page](https://ohmyho.st/contact).
-
-This package uses the same customer voice, preview workflow and Vite guidance as the full
-ohmyho.st Skill catalog. The four remote workflows and the shared references are ready for
-packaging from the platform checkout. Run `node scripts/prepare-agent-plugin.mjs --claude`
-there to prepare the files for this variant.

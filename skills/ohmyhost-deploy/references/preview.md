@@ -14,9 +14,8 @@ managed source preparation. If it reports pending source, wait `retry_after_seco
 and call `preview_open` again.
 
 When `ready_to_show` is false, read `preview_get` about every 10 seconds for up to
-two minutes. Follow `next_step`. If there is a `failure`, end the polling loop. Save
-the required fix before opening again, or wait and reopen if the result asks you to
-wait. Use the [troubleshooting workflow](../../ohmyhost-troubleshoot-deployment/SKILL.md)
+two minutes. If there is a `failure`, end the polling loop. Use the failure code and
+`retryable` flag with the [troubleshooting workflow](../../ohmyhost-troubleshoot-deployment/SKILL.md)
 for the cause and recovery. A preview still getting ready can be described that way.
 
 | Preview result | What to do                                                                  |
