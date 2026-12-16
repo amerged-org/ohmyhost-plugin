@@ -6,7 +6,7 @@ Generated from the canonical feature registry for Claude remote plugins. Read th
 
 | Feature                                           | Remote MCP tools                                            | Skill                                                                                                                    |
 | ------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Accounts, logins, API keys and client consent** | `identity_get`, `connection_revoke`                         | [ohmyhost-get-started](../SKILL.md)                                                                                      |
+| **Accounts, logins, API keys and client consent** | `identity_get`, `connection_revoke`                         | [ohmyhost-get-started](../SKILL.md), [ohmyhost-troubleshoot-deployment](../../ohmyhost-troubleshoot-deployment/SKILL.md) |
 | **Workspaces (organizations)**                    | `workspace_setup`                                           | [ohmyhost-get-started](../SKILL.md)                                                                                      |
 | **Workspace connected MCP clients**               | `workspace_connections_list`, `workspace_connection_revoke` | [ohmyhost-get-started](../SKILL.md)                                                                                      |
 | **Workspace and project audit events**            | `audit_events_list`                                         | [ohmyhost-get-started](../SKILL.md)                                                                                      |
