@@ -82,3 +82,9 @@ Generated from the canonical feature registry for Claude remote plugins. Read th
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | **Master Tool Contract API reference tool** | `api_reference`                                                                                     | [ohmyhost-get-started](../SKILL.md) |
 | **Interactive MCP App views (SEP-1865)**    | interactive MCP App views (`app-card`, `my-apps`, `publish-status`, `data-table`, `action-handoff`) | [ohmyhost-get-started](../SKILL.md) |
+
+## Logs & diagnostics
+
+| Feature                                                                 | Remote MCP tools                                     | Skill                                                                               |
+| ----------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Customer outbound telemetry stream, sinks, and availability monitor** | `telemetry_events_list`, `telemetry_sinks_list` (+4) | [ohmyhost-troubleshoot-deployment](../../ohmyhost-troubleshoot-deployment/SKILL.md) |
